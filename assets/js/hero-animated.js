@@ -30,8 +30,16 @@
   var video = hero.querySelector(".hero-video");
   var videoPlaying = false;
 
+  // The video is only worth its download on larger screens with no
+  // data-saver flag. Phones and Save-Data visitors keep the poster, and
+  // with preload="none" they never fetch the file at all.
+  var conn = navigator.connection || {};
+  var videoAllowed =
+    !conn.saveData &&
+    window.matchMedia("(min-width: 768px)").matches;
+
   function startVideo() {
-    if (!video || reduceMotion || videoPlaying) return;
+    if (!video || reduceMotion || videoPlaying || !videoAllowed) return;
     var playResult = video.play();
     if (playResult && typeof playResult.then === "function") {
       playResult
