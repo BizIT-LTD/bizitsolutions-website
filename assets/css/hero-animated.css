@@ -329,3 +329,114 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* ----------------------------------------------------------------
+   Homepage section headings sit on the container edge, in line with
+   the content beneath them (the shared rule centres a 760px box).
+   ---------------------------------------------------------------- */
+main > .section > .container.section-heading,
+#faq .section-heading {
+  max-width: none;
+  text-align: left;
+}
+
+main > .section > .container.section-heading p {
+  max-width: 62ch;
+  margin-left: 0;
+}
+
+/* ----------------------------------------------------------------
+   Why BizIT: intro on the left, four points on the right.
+   ---------------------------------------------------------------- */
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 80px;
+  align-items: start;
+}
+
+.why-intro h2 {
+  margin-bottom: 20px;
+}
+
+.why-intro p {
+  max-width: 44ch;
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.why-list {
+  margin: 0;
+  border-top: 2px solid var(--navy);
+}
+
+.why-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6px 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(7, 24, 47, 0.12);
+}
+
+.why-list dt {
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.why-list dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ----------------------------------------------------------------
+   FAQ: question left, answer right, divided rows instead of boxes.
+   ---------------------------------------------------------------- */
+.faq-rows {
+  border-top: 2px solid var(--navy);
+}
+
+.faq-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px 80px;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(7, 24, 47, 0.12);
+}
+
+.faq-row h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.faq-row p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.faq-row a {
+  color: var(--blue-dark);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .why-grid,
+  .faq-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .why-grid {
+    gap: 28px;
+  }
+
+  .why-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
