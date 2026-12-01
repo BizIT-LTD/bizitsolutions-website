@@ -73,18 +73,13 @@
     return;
   }
 
-  // ---- Opening sequence (logo trace/reveal, then headline/CTAs) ----
-  // Starts immediately; the video loop runs independently and is not
-  // gated behind the intro finishing.
+  // ---- Single entrance: the copy block rises once, then holds ----
   window.requestAnimationFrame(function () {
     window.requestAnimationFrame(function () {
       hero.classList.add("hero-animate-start");
     });
   });
 
-  var ambientTimer = window.setTimeout(function () {
-    hero.classList.add("hero-ambient");
-  }, 2400);
 
   // If keyboard (or any) focus lands inside the hero while the content
   // entrance is still mid-transform, jump straight to the finished
@@ -99,12 +94,10 @@
     });
   });
 
-  // Pause the video and all continuous CSS animations when the tab is
-  // hidden or the hero scrolls out of view; resume without replaying
-  // the one-time brand intro (hero-animate-start is never removed).
+  // Pause the video when the tab is hidden or the hero scrolls out of
+  // view; the entrance is never replayed (hero-animate-start stays).
   function updatePaused() {
     var shouldPause = document.hidden || !heroIsVisible;
-    hero.classList.toggle("hero-paused", shouldPause);
     if (shouldPause) {
       stopVideo();
     } else {
@@ -131,7 +124,6 @@
   window.addEventListener(
     "pagehide",
     function () {
-      window.clearTimeout(ambientTimer);
       stopVideo();
     },
     { once: true }
