@@ -248,3 +248,84 @@
   max-width: 62ch;
   margin-left: 0;
 }
+
+/* ----------------------------------------------------------------
+   Feature trio: three short pieces side by side, each a landscape
+   photo, a heading, two lines and a link. No card boxes or shadows.
+   ---------------------------------------------------------------- */
+.feature-trio-section .section-heading {
+  max-width: none;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.feature-trio-section .section-heading p {
+  max-width: 62ch;
+  margin-left: 0;
+}
+
+.feature-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+
+.feature-trio-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-trio-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.feature-trio-item h3 {
+  margin: 22px 0 8px;
+  color: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.feature-trio-item p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.feature-trio-link {
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--blue-dark);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.feature-trio-link:hover {
+  color: var(--blue);
+  text-decoration-thickness: 2px;
+}
+
+.feature-trio-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 820px) {
+  .feature-trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .feature-trio-item img {
+    aspect-ratio: 16 / 9;
+  }
+}
