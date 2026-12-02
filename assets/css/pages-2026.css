@@ -80,6 +80,12 @@
   margin-left: 0;
 }
 
+/* When the heading is also the container, keep the container centred. */
+.container.section-heading {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* ---------- Card grids: open columns with a rule on top ---------- */
 .card-grid {
   gap: 0 40px;
