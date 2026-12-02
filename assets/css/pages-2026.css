@@ -1,0 +1,192 @@
+/* Inner pages, 2026 refresh. Loaded after style.css and brand-2026-v2.css
+   on every page that uses .page-hero (services, about, contact, blog,
+   careers, privacy). Brings them in line with the homepage: light glass
+   hero, quiet structure, rows instead of boxed cards.
+   Delete the <link> to this file to fall back to the previous design. */
+
+/* ---------- Hero: light glass scene, navy type, plain photo ---------- */
+.page-hero {
+  color: var(--navy);
+  background:
+    radial-gradient(ellipse 46rem 30rem at 88% 18%, rgba(23, 105, 224, 0.16), transparent 70%),
+    radial-gradient(ellipse 34rem 26rem at 6% 96%, rgba(37, 199, 232, 0.12), transparent 70%),
+    linear-gradient(160deg, #f7fbff 0%, #eaf2ff 60%, #dde9ff 100%);
+  border-bottom: 1px solid rgba(7, 24, 47, 0.08);
+}
+
+/* Faint cobalt rings echo the homepage video; drawn once, no motion. */
+.page-hero::before {
+  inset: -30% -18% auto auto;
+  width: 760px;
+  height: 760px;
+  background:
+    radial-gradient(circle, transparent 54%, rgba(23, 105, 224, 0.10) 54.4%, rgba(23, 105, 224, 0.10) 57%, transparent 57.4%),
+    radial-gradient(circle, transparent 66%, rgba(23, 105, 224, 0.06) 66.4%, rgba(23, 105, 224, 0.06) 72%, transparent 72.4%);
+  background-size: auto;
+  mask-image: none;
+}
+
+.page-hero h1 {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.page-hero p {
+  color: rgba(7, 24, 47, 0.74);
+}
+
+.page-hero .btn-secondary {
+  color: var(--navy);
+  border-color: rgba(7, 24, 47, 0.3);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.page-hero .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.page-hero .btn-light {
+  color: #fff;
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+.page-hero .btn-light:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.page-hero-media {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: 0 24px 60px rgba(7, 24, 47, 0.16);
+  border-radius: 14px;
+}
+
+.page-hero-media img {
+  border-radius: 14px;
+}
+
+/* ---------- Section headings sit on the container edge ---------- */
+.section-heading {
+  max-width: none;
+  margin-left: 0;
+  text-align: left;
+}
+
+.section-heading p {
+  max-width: 62ch;
+  margin-left: 0;
+}
+
+/* ---------- Card grids: open columns with a rule on top ---------- */
+.card-grid {
+  gap: 0 40px;
+}
+
+.service-card {
+  min-height: 0;
+  padding: 22px 0 26px;
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--navy);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.service-card::before {
+  display: none;
+}
+
+.service-card:hover {
+  transform: none;
+  border-color: var(--navy);
+  box-shadow: none;
+}
+
+a.service-card:hover h3,
+a.service-card:focus-visible h3 {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a.service-card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.service-card h3 {
+  margin-bottom: 8px;
+}
+
+.service-link::after {
+  content: none;
+}
+
+.service-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Side panels: ruled, not boxed ---------- */
+.info-panel {
+  padding: 22px 0 0;
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--navy);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.info-panel h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- FAQ: question left, answer right ---------- */
+.faq-list {
+  gap: 0;
+  border-top: 2px solid var(--navy);
+}
+
+.faq-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px 64px;
+  padding: 24px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(7, 24, 47, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.faq-item p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    gap: 0;
+  }
+
+  .faq-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-hero::before {
+    width: 520px;
+    height: 520px;
+    inset: -20% -40% auto auto;
+  }
+}

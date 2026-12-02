@@ -1,6 +1,6 @@
 # BizIT Solutions
 
-BizIT Solutions provides managed IT services, business IT support, Microsoft 365, cloud, cyber security and practical technology consulting for small and growing Australian businesses. The company is based in Sydney, NSW, provides onsite support across Sydney and remote services Australia-wide, and is supported by a global technical team.
+BizIT Solutions provides managed IT services, business IT support, Microsoft 365, cloud, cyber security and practical technology consulting for small and growing Australian businesses. The company is based in Sydney, NSW, provides onsite support across Sydney, planned onsite visits in Canberra and remote services Australia-wide, and is supported by a global technical team.
 
 ## Main pages
 
@@ -24,6 +24,7 @@ BizIT Solutions provides managed IT services, business IT support, Microsoft 365
 - [Small Business Website Design Sydney](https://bizitsolutions.com.au/website-design-small-business-sydney) — Fast, mobile-friendly website design with clear conversion and SEO foundations.
 - [SEO and Google Ads Sydney](https://bizitsolutions.com.au/seo-google-ads-sydney) — Landing pages, local search foundations and focused Google Ads support.
 - [IT Support North Shore Sydney](https://bizitsolutions.com.au/it-support-north-shore-sydney) — Business IT support for Sydney's North Shore and nearby areas.
+- [IT Support Canberra](https://bizitsolutions.com.au/it-support-canberra) — Managed IT, Essential Eight, cyber security and Microsoft 365 for Canberra and ACT businesses, with remote support and planned onsite visits.
 - [Network Support Sydney](https://bizitsolutions.com.au/network-support-sydney) — Office Wi-Fi, firewall, router, switch and internet support with vendor coordination.
 - [Backup and Disaster Recovery Sydney](https://bizitsolutions.com.au/backup-disaster-recovery-sydney) — Backup checks, Microsoft 365 backup, cloud backup and business continuity planning.
 - [Endpoint Management Sydney](https://bizitsolutions.com.au/endpoint-management-sydney) — Device security, patching, onboarding and offboarding for laptops and mobile devices.
