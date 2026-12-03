@@ -14,77 +14,22 @@
   setHeaderHeight();
   window.addEventListener("resize", setHeaderHeight);
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---- Cinematic video background ----
-  // No `autoplay` HTML attribute is used anywhere: playback is only
-  // ever started here, and only when motion is permitted. The <video>
-  // itself is `display: none` by default (see CSS) — not merely
-  // paused — so a no-JS or reduced-motion visitor never gets a video
-  // element at all for the browser to attach native controls to. It
-  // is revealed (.hero-video-ready) only once play() has actually
-  // resolved; the separate .hero-poster div underneath is the
-  // complete, correct fallback for every other case — no-JS, reduced
-  // motion, blocked/failed autoplay, a media error — with no extra
-  // logic needed.
-  var video = hero.querySelector(".hero-video");
-  var videoPlaying = false;
-
-  // The video is only worth its download on larger screens with no
-  // data-saver flag. Phones and Save-Data visitors keep the poster, and
-  // with preload="none" they never fetch the file at all.
-  var conn = navigator.connection || {};
-  var videoAllowed =
-    !conn.saveData &&
-    window.matchMedia("(min-width: 768px)").matches;
-
-  function startVideo() {
-    if (!video || reduceMotion || videoPlaying || !videoAllowed) return;
-    var playResult = video.play();
-    if (playResult && typeof playResult.then === "function") {
-      playResult
-        .then(function () {
-          videoPlaying = true;
-          video.classList.add("hero-video-ready");
-        })
-        .catch(function () {
-          // Autoplay blocked or playback failed — poster stays visible,
-          // video stays display:none.
-        });
-    } else {
-      videoPlaying = true;
-      video.classList.add("hero-video-ready");
-    }
-  }
-
-  function stopVideo() {
-    if (!video || !videoPlaying) return;
-    video.pause();
-    videoPlaying = false;
-  }
-
-  if (video) {
-    video.addEventListener("error", function () {
-      hero.classList.add("hero-video-failed");
-    });
-  }
-
-  if (reduceMotion) {
+  // With reduced motion the CSS shows the finished, static scene; there is
+  // nothing to start or pause.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
 
-  // ---- Single entrance: the copy block rises once, then holds ----
+  // ---- Single entrance: the copy block and service orbs settle once ----
   window.requestAnimationFrame(function () {
     window.requestAnimationFrame(function () {
       hero.classList.add("hero-animate-start");
     });
   });
 
-
-  // If keyboard (or any) focus lands inside the hero while the content
-  // entrance is still mid-transform, jump straight to the finished
-  // position so the focus ring appears on content that is fully in
-  // place, not moving. The decorative scene animation is untouched.
+  // If focus lands inside the hero while the entrance is still moving,
+  // jump straight to the finished position so the focus ring appears on
+  // content that is in place.
   hero.addEventListener("focusin", function () {
     hero.classList.add("hero-animate-start", "hero-content-instant");
     window.requestAnimationFrame(function () {
@@ -94,38 +39,23 @@
     });
   });
 
-  // Pause the video when the tab is hidden or the hero scrolls out of
-  // view; the entrance is never replayed (hero-animate-start stays).
+  // Pause the drifting orbs and ring when the tab is hidden or the hero is
+  // scrolled out of view; the entrance is never replayed.
+  var heroIsVisible = true;
+
   function updatePaused() {
-    var shouldPause = document.hidden || !heroIsVisible;
-    if (shouldPause) {
-      stopVideo();
-    } else {
-      startVideo();
-    }
+    hero.classList.toggle("hero-paused", document.hidden || !heroIsVisible);
   }
 
-  var heroIsVisible = true;
   if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(
+    new IntersectionObserver(
       function (entries) {
         heroIsVisible = entries[entries.length - 1].isIntersecting;
         updatePaused();
       },
       { threshold: 0 }
-    );
-    observer.observe(hero);
-  } else {
-    startVideo();
+    ).observe(hero);
   }
 
   document.addEventListener("visibilitychange", updatePaused);
-
-  window.addEventListener(
-    "pagehide",
-    function () {
-      stopVideo();
-    },
-    { once: true }
-  );
 })();
