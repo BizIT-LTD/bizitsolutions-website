@@ -106,21 +106,56 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* A wandering four-point loop rather than a straight back-and-forth. */
   @keyframes orb-drift {
     0%, 100% { transform: translate(-50%, -50%); }
-    50% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); }
+    25% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) * 0.45)); }
+    50% { transform: translate(calc(-50% + var(--dx) * 0.35), calc(-50% + var(--dy))); }
+    75% { transform: translate(calc(-50% - var(--dx) * 0.5), calc(-50% + var(--dy) * 0.4)); }
   }
 
   @keyframes ring-spin {
     to { transform: rotate(360deg); }
   }
 
+  @keyframes ring-spin-reverse {
+    to { transform: rotate(-360deg); }
+  }
+
+  @keyframes orbit-dot {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes orb-glow {
+    0%, 100% { box-shadow: 0 18px 44px rgba(18, 88, 213, 0.14), inset 0 0 0 6px rgba(255, 255, 255, 0.4); }
+    50% { box-shadow: 0 22px 60px rgba(40, 120, 255, 0.28), 0 0 0 6px rgba(37, 199, 232, 0.10), inset 0 0 0 6px rgba(255, 255, 255, 0.4); }
+  }
+
   .hero-js .orb {
     animation: orb-drift var(--d) ease-in-out infinite;
   }
 
+  /* A small cyan satellite travels round each labelled orb's orbit line. */
+  .hero-js .orb:not(.orb-accent)::after {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 0, #25c7e8 0 4px, rgba(37, 199, 232, 0.35) 5px, transparent 7px);
+    content: "";
+    animation: orbit-dot calc(var(--d) * 0.6) linear infinite;
+    pointer-events: none;
+  }
+
+  .hero-js .orb:not(.orb-accent) .orb-body {
+    animation: orb-glow calc(var(--d) * 0.5) ease-in-out infinite;
+  }
+
   .hero-js .hero-ring-spin {
-    animation: ring-spin 140s linear infinite;
+    animation: ring-spin 60s linear infinite;
+  }
+
+  .hero-js .hero-ring-reverse {
+    animation: ring-spin-reverse 90s linear infinite;
   }
 
   /* The entrance: orbs settle in one after another, alongside the copy. */
@@ -137,6 +172,8 @@
   }
 
   .hero-animated.hero-paused .orb,
+  .hero-animated.hero-paused .orb::after,
+  .hero-animated.hero-paused .orb-body,
   .hero-animated.hero-paused .hero-ring-spin {
     animation-play-state: paused;
   }
