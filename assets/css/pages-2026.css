@@ -8,10 +8,10 @@
 .page-hero {
   color: var(--navy);
   background:
-    radial-gradient(ellipse 46rem 30rem at 88% 18%, rgba(23, 105, 224, 0.16), transparent 70%),
-    radial-gradient(ellipse 34rem 26rem at 6% 96%, rgba(37, 199, 232, 0.12), transparent 70%),
-    linear-gradient(160deg, #f7fbff 0%, #eaf2ff 60%, #dde9ff 100%);
-  border-bottom: 1px solid rgba(7, 24, 47, 0.08);
+    radial-gradient(ellipse 46rem 30rem at 88% 18%, rgba(0, 62, 184, 0.16), transparent 70%),
+    radial-gradient(ellipse 34rem 26rem at 6% 96%, rgba(29, 138, 138, 0.12), transparent 70%),
+    linear-gradient(160deg, #f9fbfd 0%, #edf2fa 60%, #e1e9f7 100%);
+  border-bottom: 1px solid rgba(1, 10, 51, 0.08);
 }
 
 /* Faint cobalt rings echo the homepage video; drawn once, no motion. */
@@ -20,8 +20,8 @@
   width: 760px;
   height: 760px;
   background:
-    radial-gradient(circle, transparent 54%, rgba(23, 105, 224, 0.10) 54.4%, rgba(23, 105, 224, 0.10) 57%, transparent 57.4%),
-    radial-gradient(circle, transparent 66%, rgba(23, 105, 224, 0.06) 66.4%, rgba(23, 105, 224, 0.06) 72%, transparent 72.4%);
+    radial-gradient(circle, transparent 54%, rgba(0, 62, 184, 0.10) 54.4%, rgba(0, 62, 184, 0.10) 57%, transparent 57.4%),
+    radial-gradient(circle, transparent 66%, rgba(0, 62, 184, 0.06) 66.4%, rgba(0, 62, 184, 0.06) 72%, transparent 72.4%);
   background-size: auto;
   mask-image: none;
 }
@@ -32,12 +32,12 @@
 }
 
 .page-hero p {
-  color: rgba(7, 24, 47, 0.74);
+  color: rgba(1, 10, 51, 0.74);
 }
 
 .page-hero .btn-secondary {
   color: var(--navy);
-  border-color: rgba(7, 24, 47, 0.3);
+  border-color: rgba(1, 10, 51, 0.3);
   background: rgba(255, 255, 255, 0.6);
 }
 
@@ -60,7 +60,7 @@
   padding: 0;
   background: none;
   border: 0;
-  box-shadow: 0 24px 60px rgba(7, 24, 47, 0.16);
+  box-shadow: 0 24px 60px rgba(1, 10, 51, 0.16);
   border-radius: 14px;
 }
 
@@ -166,7 +166,7 @@ a.service-card:focus-visible {
   padding: 24px 0;
   background: none;
   border: 0;
-  border-bottom: 1px solid rgba(7, 24, 47, 0.12);
+  border-bottom: 1px solid rgba(1, 10, 51, 0.12);
   border-radius: 0;
   box-shadow: none;
 }
@@ -211,7 +211,7 @@ a.service-card:focus-visible {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border: 1px solid rgba(7, 24, 47, 0.1);
+  border: 1px solid rgba(1, 10, 51, 0.1);
   border-radius: 10px;
 }
 

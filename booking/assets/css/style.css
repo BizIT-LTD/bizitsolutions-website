@@ -1,14 +1,14 @@
 :root {
-  --blue: #1769e0;
-  --blue-dark: #0d47a1;
-  --navy: #07182f;
-  --navy-soft: #10233f;
-  --grey: #f3f6fa;
-  --border: #d9e2ee;
-  --text: #1d2939;
-  --muted: #667085;
+  --blue: #003eb8;
+  --blue-dark: #00339b;
+  --navy: #010a33;
+  --navy-soft: #01134b;
+  --grey: #f4f6f9;
+  --border: #dce1ec;
+  --text: #151e43;
+  --muted: #676c85;
   --white: #ffffff;
-  --shadow: 0 18px 45px rgba(7, 24, 47, 0.12);
+  --shadow: 0 18px 45px rgba(1, 10, 51, 0.12);
 }
 
 * {
@@ -54,7 +54,7 @@ a {
 .site-header {
   width: 100%;
   background: #ffffff;
-  border-bottom: 1px solid #e5eaf2;
+  border-bottom: 1px solid #e6eaf2;
   position: relative;
   z-index: 50;
 }
@@ -151,15 +151,15 @@ a {
 .header-nav a:hover,
 .header-nav a.is-active {
   color: var(--blue-dark);
-  background: #eef5ff;
+  background: #f1f5fb;
 }
 
 .hero {
   padding: 92px 0 78px;
   color: var(--white);
   background:
-    linear-gradient(120deg, rgba(7, 24, 47, 0.96), rgba(13, 71, 161, 0.88)),
-    radial-gradient(circle at 82% 18%, rgba(23, 105, 224, 0.36), transparent 32%);
+    linear-gradient(120deg, rgba(1, 10, 51, 0.96), rgba(0, 51, 155, 0.88)),
+    radial-gradient(circle at 82% 18%, rgba(0, 62, 184, 0.36), transparent 32%);
 }
 
 .hero-inner {
@@ -176,7 +176,7 @@ a {
 }
 
 .hero .eyebrow {
-  color: #9cc6ff;
+  color: #b1c4e9;
 }
 
 h1,
@@ -257,7 +257,7 @@ h3 {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 8px 28px rgba(7, 24, 47, 0.06);
+  box-shadow: 0 8px 28px rgba(1, 10, 51, 0.06);
 }
 
 .service-card {
@@ -273,7 +273,7 @@ h3 {
   height: 34px;
   margin-bottom: 18px;
   color: var(--blue-dark);
-  background: #eef5ff;
+  background: #f1f5fb;
   border-radius: 6px;
   font-weight: 800;
 }
@@ -305,7 +305,7 @@ h3 {
   background:
     linear-gradient(180deg, rgba(243, 246, 250, 0.78), rgba(255, 255, 255, 0.96)),
     repeating-linear-gradient(0deg, transparent, transparent 43px, rgba(217, 226, 238, 0.7) 44px);
-  border: 1px dashed #9cb4d1;
+  border: 1px dashed #9ab2e3;
   border-radius: 8px;
 }
 
@@ -545,7 +545,7 @@ h3 {
 .site-header {
   width: 100%;
   background: #ffffff;
-  border-bottom: 1px solid #e5eaf2;
+  border-bottom: 1px solid #e6eaf2;
   position: relative;
   z-index: 100;
 }
@@ -618,14 +618,14 @@ h3 {
 
 /* Premium booking experience */
 :root {
-  --blue: #2878ff;
-  --blue-dark: #1258d5;
-  --cyan: #25c7e8;
-  --navy: #061426;
-  --border: #dbe5f1;
-  --text: #17243a;
-  --muted: #5f6f84;
-  --shadow: 0 24px 64px rgba(5, 25, 55, .13);
+  --blue: #003eb8;
+  --blue-dark: #00339b;
+  --cyan: #1d8a8a;
+  --navy: #010a33;
+  --border: #e0e4ee;
+  --text: #151e43;
+  --muted: #676d85;
+  --shadow: 0 24px 64px rgba(1, 10, 51, .13);
 }
 
 body {
@@ -634,7 +634,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(37, 199, 232, .55);
+  outline: 3px solid rgba(29, 138, 138, .55);
   outline-offset: 4px;
 }
 
@@ -646,7 +646,7 @@ body {
   position: sticky;
   top: 0;
   background: rgba(255,255,255,.9);
-  box-shadow: 0 8px 30px rgba(6,20,38,.04);
+  box-shadow: 0 8px 30px rgba(1, 10, 51,.04);
   backdrop-filter: blur(18px);
 }
 
@@ -669,9 +669,9 @@ body {
   align-items: center;
   padding: 46px 0;
   background:
-    radial-gradient(circle at 82% 18%, rgba(37,199,232,.25), transparent 24rem),
-    radial-gradient(circle at 10% 90%, rgba(119,103,247,.17), transparent 28rem),
-    linear-gradient(125deg, #04101f, #09264d 60%, #0b4c8f);
+    radial-gradient(circle at 82% 18%, rgba(29, 138, 138,.25), transparent 24rem),
+    radial-gradient(circle at 10% 90%, rgba(29, 138, 138,.17), transparent 28rem),
+    linear-gradient(125deg, #010a33, #011c62 60%, #003197);
 }
 
 .hero::before {
@@ -734,7 +734,7 @@ h2 {
   padding: 13px 20px;
   background: linear-gradient(135deg, var(--blue), var(--blue-dark));
   border-radius: 12px;
-  box-shadow: 0 12px 30px rgba(40,120,255,.28);
+  box-shadow: 0 12px 30px rgba(0, 62, 184,.28);
   transition: transform 180ms ease;
 }
 
@@ -752,7 +752,7 @@ h2 {
 }
 
 .section-muted {
-  background: linear-gradient(180deg, #f7f9fc, #f0f5fa);
+  background: linear-gradient(180deg, #f8f9fb, #f3f4f8);
 }
 
 .service-grid {
@@ -763,7 +763,7 @@ h2 {
 .calendar-card,
 .contact-panel {
   border-radius: 18px;
-  box-shadow: 0 14px 38px rgba(5,25,55,.08);
+  box-shadow: 0 14px 38px rgba(1, 10, 51,.08);
 }
 
 .service-card {
@@ -793,7 +793,7 @@ h2 {
 }
 
 .site-footer {
-  background: #04101f;
+  background: #010a33;
 }
 
 @media (max-width: 900px) {
@@ -863,4 +863,9 @@ h2 {
   *::after {
     transition-duration: .01ms !important;
   }
+}
+
+/* Footer headings sit on the dark footer. */
+.site-footer h2 {
+  color: var(--white);
 }
