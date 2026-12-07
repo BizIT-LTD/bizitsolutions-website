@@ -6,7 +6,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://bizitsolutions.com.au";
 const SKIP_DIRS = new Set([".git", ".agents", "node_modules"]);
-const REQUIRED_FAVICON = "/assets/images/brand/bizit-icon-480.png";
+const REQUIRED_FAVICON = "/assets/images/bizitFavicon400x400-brand.png";
 const GA4_ID = "G-L9T1EK1FFP";
 const SERVICE_PAGES = new Set([
   "managed-it-services-sydney.html",
