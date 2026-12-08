@@ -54,7 +54,7 @@
 }
 
 .hero-ring-spin {
-  transform-origin: 500px 520px;
+  transform-origin: 740px 520px;
 }
 
 /* An orb is positioned by its centre (--x, --y) and drifts by (--dx, --dy).
@@ -211,7 +211,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(ellipse 42% 58% at 50% 50%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2) 62%, transparent 82%);
+  background: radial-gradient(ellipse 40% 62% at 24% 50%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2) 62%, transparent 82%);
   pointer-events: none;
 }
 
@@ -219,19 +219,19 @@
 .hero-animated .hero-stack {
   position: relative;
   z-index: 2;
-  max-width: 900px;
-  margin: 0 auto;
 }
 
+/* Copy sits in a left column; the service circles gather on the right. */
 .hero-animated .hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  max-width: 600px;
+  text-align: left;
 }
 
 .hero-animated .hero-h1 {
-  max-width: 20ch;
+  max-width: 15ch;
   margin: 0;
   color: var(--navy);
   font-size: clamp(2.5rem, 6vw, 4.6rem);
@@ -250,12 +250,12 @@
 }
 
 .hero-animated .hero-actions {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 32px;
 }
 
 .hero-animated .hero-trust {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 18px;
   color: rgba(1, 10, 51, 0.66);
 }
@@ -583,5 +583,43 @@ main > .section > .container.section-heading p {
 
   .why-list > div {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Photo section: one large lead photo, two smaller ones stacked beside it. */
+@media (min-width: 821px) {
+  .feature-trio {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto;
+    gap: 40px 48px;
+  }
+
+  .feature-trio-item:first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .feature-trio-item:first-child img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .feature-trio-item:not(:first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 22px;
+    align-content: start;
+  }
+
+  .feature-trio-item:not(:first-child) img {
+    grid-row: 1 / span 3;
+    aspect-ratio: 1 / 1;
+  }
+
+  .feature-trio-item:not(:first-child) h3 {
+    margin-top: 0;
+  }
+
+  .feature-trio-item:not(:first-child) .feature-trio-link {
+    align-self: start;
   }
 }
