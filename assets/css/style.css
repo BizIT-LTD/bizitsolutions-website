@@ -1957,3 +1957,102 @@ h3 {
 .process-section .section-heading p {
   color: rgba(255, 255, 255, 0.82);
 }
+
+/* =====================================================================
+   Layout refresh (Dec 2026): presentation only, no content changes.
+   ===================================================================== */
+
+/* Buttons: plain, no arrow glyphs, no glow, no lift. */
+.btn::after,
+.service-link::after {
+  content: none;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.btn:hover {
+  transform: none;
+}
+
+.btn-primary,
+.btn-primary:hover {
+  box-shadow: none;
+}
+
+/* "How we work": a connected timeline rather than four boxed cards. */
+.process-grid {
+  position: relative;
+  gap: 0 32px;
+}
+
+.process-grid::before {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-light), rgba(255, 255, 255, 0.18));
+  content: "";
+}
+
+.process-card {
+  position: relative;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.process-card span {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 22px;
+  border: 2px solid var(--green-light);
+  border-radius: 50%;
+  background: var(--navy);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1100px) {
+  .process-grid {
+    gap: 36px 32px;
+  }
+
+  .process-grid::before {
+    display: none;
+  }
+}
+
+/* Final call to action: a full-width band, not a floating gradient card. */
+.cta-section {
+  padding: 0;
+  background: var(--navy);
+}
+
+.cta-box {
+  padding: 56px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* A thin rule separates the call-to-action band from the footer. */
+.cta-section + .site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cta-box::before,
+.cta-box::after {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cta-box {
+    padding: 44px 0;
+  }
+}
